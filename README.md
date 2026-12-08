@@ -27,6 +27,24 @@ Mở thử trong CapCut:
 2. Copy thư mục `CapCut_Demo` vào `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft`.
 3. Mở CapCut, mở project `CapCut_Demo`. Không được hiện hộp thoại "Link media".
 
+## Deploy lên Vercel
+
+Repo đã có `vercel.json` và `api/index.js` (hàm serverless nạp bản build trong `dist/`). Trang tĩnh trong `public/`
+do Vercel phục vụ; `/export` và `/export/sample` đi qua hàm serverless. GitHub Pages không dùng được vì không chạy server.
+
+Cách 1 (dashboard): vercel.com > Add New > Project > chọn repo này > Deploy. Không cần cấu hình thêm.
+
+Cách 2 (CLI):
+
+```bash
+npx vercel login
+npx vercel --prod
+```
+
+Lưu ý: endpoint công khai và không có đăng nhập; demo chỉ đọc media mẫu trong repo. Với bản dùng thật hãy thêm xác thực,
+giới hạn kích thước request và tần suất gọi. Giới hạn của Vercel áp dụng (ví dụ response không streaming tối đa 4,5 MB;
+ZIP mẫu 2,7 MB).
+
 ## Cấu trúc
 
 ```
