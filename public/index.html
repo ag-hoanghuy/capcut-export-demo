@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xuất bản dựng sang CapCut</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Xuất bản dựng sang CapCut</h1>
+      <p class="lead">Một bản dựng gồm video, ảnh và chữ được xuất thành file ZIP. Giải nén, đưa vào CapCut và sửa riêng từng phần.</p>
+    </header>
+
+    <section class="card" aria-labelledby="tl-title">
+      <div class="card-head">
+        <h2 id="tl-title">Bản dựng <span id="tl-name" class="muted"></span></h2>
+        <span id="tl-meta" class="muted"></span>
+      </div>
+      <div id="timeline" class="timeline" role="img" aria-label="Timeline của bản dựng"></div>
+      <ul class="legend" aria-hidden="true">
+        <li><i class="dot video"></i>Video</li>
+        <li><i class="dot image"></i>Ảnh</li>
+        <li><i class="dot text"></i>Chữ</li>
+      </ul>
+
+      <details>
+        <summary>Xem và sửa dữ liệu timeline (JSON)</summary>
+        <label class="sr-only" for="json">Dữ liệu timeline dạng JSON</label>
+        <textarea id="json" spellcheck="false" rows="14"></textarea>
+        <button type="button" id="reset" class="link">Khôi phục dữ liệu mẫu</button>
+      </details>
+
+      <div class="actions">
+        <button type="button" id="export" class="primary" disabled>Xuất sang CapCut (.zip)</button>
+        <p id="status" class="status" role="status" aria-live="polite">Đang tải dữ liệu mẫu…</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="how-title">
+      <h2 id="how-title">Mở trong CapCut</h2>
+      <ol class="steps">
+        <li>Đóng hẳn CapCut. Giải nén file ZIP vừa tải.</li>
+        <li>Copy <strong>nguyên thư mục project</strong> (thư mục có <code>draft_content.json</code>) vào thư mục nháp của CapCut:
+          <code>%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft</code></li>
+        <li>Mở CapCut và mở project trong danh sách nháp. Nếu chưa thấy, thoát hẳn CapCut rồi mở lại.</li>
+        <li>Video, ảnh và chữ nằm trên các track riêng, sửa, di chuyển, cắt được như project tự dựng.</li>
+      </ol>
+      <p class="note">CapCut không có nút Import cho định dạng này nên cần bước copy thư mục. Đã kiểm trên CapCut Windows 9.9.0.4252; phiên bản khác chưa kiểm. Dữ liệu trên trang là bản mẫu.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

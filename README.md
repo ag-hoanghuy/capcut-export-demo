@@ -10,8 +10,11 @@ CapCut không có nút Import cho định dạng này. Người dùng giải né
 npm install
 npm test                 # unit + e2e
 npm run export:sample    # tạo out/CapCut_Demo.zip từ samples/timeline.sample.json
-npm start                # POST http://localhost:3000/export
+npm start                # trang demo http://localhost:3000, API POST /export
 ```
+
+Trang demo (`public/`): hiển thị timeline mẫu thành các thanh theo thời gian, cho sửa JSON, nút
+"Xuất sang CapCut" tải ZIP về, kèm 4 bước mở trong CapCut. Lỗi từ server (ví dụ fps sai) hiện ngay dưới nút.
 
 ```bash
 curl -X POST http://localhost:3000/export -H "Content-Type: application/json" \
@@ -36,6 +39,7 @@ src/capcut-export/core/     lõi, KHÔNG phụ thuộc NestJS (copy thư mục n
   media-source.ts           FsMediaSource (đọc từ thư mục); web thật cài MediaSource riêng
   export-zip.ts             exportCapcutZip(timeline, options) -> Readable ZIP
 src/capcut-export/*.ts      controller + service + module NestJS (mỏng)
+public/                     trang demo (HTML/CSS/JS thuần, không thư viện)
 samples/                    timeline mẫu, media mẫu, ảnh bìa
 test/                       golden test so với project V2-D đã mở thành công trong CapCut
 ```
@@ -63,7 +67,8 @@ Chưa hỗ trợ: audio riêng, đổi tốc độ, transition, hiệu ứng, an
 
 Mức kiểm chứng: project mẫu V2-D (dựng tay) đã mở, phát, sửa và xuất MP4 được trong CapCut. Code này sinh ra
 cùng nội dung đó, được chứng minh bằng golden test (`test/golden.spec.ts`: khớp từng byte, chỉ khác giá trị ID).
-Bản ZIP do chính code này sinh ra **chưa được mở trong CapCut thật** tại thời điểm viết README.
+Bản ZIP do chính code này sinh ra (`CapCut_Demo`) cũng đã được người kiểm thử mở trong CapCut 9.9.0.4252 và báo là
+chạy được; chưa lưu ảnh chụp hay ghi chép từng bước sửa.
 Đây là định dạng nội bộ, không chính thức của CapCut: có thể hỏng khi CapCut cập nhật.
 
 Chưa có LICENSE cho repo này.
