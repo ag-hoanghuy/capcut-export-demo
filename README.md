@@ -1,0 +1,69 @@
+# capcut-export-demo
+
+Demo: xuất một timeline (nhiều video, ảnh, text) thành **ZIP** để mở và sửa trong **CapCut Desktop (Windows)**.
+
+CapCut không có nút Import cho định dạng này. Người dùng giải nén ZIP, copy thư mục project vào thư mục nháp của CapCut, rồi mở project trong CapCut. Mỗi video, ảnh, text vẫn là một đối tượng riêng trên timeline.
+
+## Chạy thử
+
+```bash
+npm install
+npm test                 # unit + e2e
+npm run export:sample    # tạo out/CapCut_Demo.zip từ samples/timeline.sample.json
+npm start                # POST http://localhost:3000/export
+```
+
+```bash
+curl -X POST http://localhost:3000/export -H "Content-Type: application/json" \
+  --data-binary @samples/timeline.sample.json -o CapCut_Demo.zip
+```
+
+Mở thử trong CapCut:
+
+1. Đóng hẳn CapCut. Giải nén `CapCut_Demo.zip`.
+2. Copy thư mục `CapCut_Demo` vào `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft`.
+3. Mở CapCut, mở project `CapCut_Demo`. Không được hiện hộp thoại "Link media".
+
+## Cấu trúc
+
+```
+src/capcut-export/core/     lõi, KHÔNG phụ thuộc NestJS (copy thư mục này sang web)
+  types.ts                  timeline đầu vào, MediaSource
+  config.ts                 token và hằng số của CapCut (đổi ở đây khi CapCut cập nhật)
+  validate.ts               kiểm tra timeline, báo lỗi rõ
+  build-draft.ts            sinh draft_content.json và draft_meta_info.json
+  json.ts                   ghi số thực dạng 1.0 như file CapCut đã kiểm
+  media-source.ts           FsMediaSource (đọc từ thư mục); web thật cài MediaSource riêng
+  export-zip.ts             exportCapcutZip(timeline, options) -> Readable ZIP
+src/capcut-export/*.ts      controller + service + module NestJS (mỏng)
+samples/                    timeline mẫu, media mẫu, ảnh bìa
+test/                       golden test so với project V2-D đã mở thành công trong CapCut
+```
+
+Tích hợp vào web: copy `src/capcut-export/core/`, viết hàm chuyển timeline của web sang `Timeline`
+(xem `types.ts`), cài `MediaSource` đọc từ storage của web, tạo ảnh bìa JPEG, rồi gọi `exportCapcutZip`.
+Cần thêm dependency `archiver` (^7, CommonJS).
+
+## Điều quan trọng về định dạng CapCut
+
+- `path` của media trong `draft_content.json` phải bắt đầu bằng
+  `##_draftpath_placeholder_0E685133-18CE-45ED-8CB8-2904A212EC80_##/media/<file>`.
+  Đây là chuỗi hằng số cứng trong các DLL của CapCut 9.9.0.4252. Dùng ID draft hoặc UUID ngẫu nhiên làm token
+  thì CapCut báo "Media lost".
+- `file_Path` trong `draft_meta_info.json` là `./media/<file>`.
+- Số thực phải ghi `1.0` (không phải `1`) để giống file đã kiểm; xem `json.ts`.
+
+## Phạm vi và giới hạn
+
+Đã hỗ trợ: video, ảnh, text tiếng Việt, nhiều track, vị trí/tỉ lệ clip, cắt đoạn video (`sourceStartMs`).
+
+Chưa hỗ trợ: audio riêng, đổi tốc độ, transition, hiệu ứng, animation, keyframe, font tùy chỉnh.
+
+Đã kiểm trên CapCut Windows **9.9.0.4252**, một máy. Máy khác và phiên bản khác chưa kiểm.
+
+Mức kiểm chứng: project mẫu V2-D (dựng tay) đã mở, phát, sửa và xuất MP4 được trong CapCut. Code này sinh ra
+cùng nội dung đó, được chứng minh bằng golden test (`test/golden.spec.ts`: khớp từng byte, chỉ khác giá trị ID).
+Bản ZIP do chính code này sinh ra **chưa được mở trong CapCut thật** tại thời điểm viết README.
+Đây là định dạng nội bộ, không chính thức của CapCut: có thể hỏng khi CapCut cập nhật.
+
+Chưa có LICENSE cho repo này.

@@ -1,0 +1,40 @@
+{
+  "name": "CapCut_Demo",
+  "canvas": { "width": 720, "height": 1280 },
+  "fps": 30,
+  "assets": [
+    { "id": "video1", "type": "video", "file": "video_test_8s.mp4", "width": 720, "height": 1280, "durationMs": 8000 },
+    { "id": "image1", "type": "image", "file": "image_overlay.png", "width": 600, "height": 400 }
+  ],
+  "tracks": [
+    {
+      "kind": "media",
+      "name": "01 VIDEO - 0s to 8s",
+      "clips": [{ "assetId": "video1", "startMs": 0, "durationMs": 8000, "volume": 0 }]
+    },
+    {
+      "kind": "media",
+      "name": "02 IMAGE - 2s to 6s",
+      "clips": [
+        {
+          "assetId": "image1",
+          "startMs": 2000,
+          "durationMs": 4000,
+          "layout": { "scale": 0.55, "x": 0.22, "y": 0.25 }
+        }
+      ]
+    },
+    {
+      "kind": "text",
+      "name": "03 EDITABLE TEXT - 1s to 7s",
+      "clips": [
+        {
+          "text": "Xin chào CapCut\nSửa được chữ này",
+          "startMs": 1000,
+          "durationMs": 6000,
+          "layout": { "x": 0, "y": -0.62 }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+* text=auto
+test/fixtures/v2d.* -text
+samples/media/* binary
+*.jpg binary
+*.png binary
+*.mp4 binary

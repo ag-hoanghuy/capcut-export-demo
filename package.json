@@ -1,0 +1,42 @@
+{
+  "name": "capcut-export-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Demo: export a web timeline (video, image, text) as a ZIP that CapCut Desktop (Windows) can open from its drafts folder",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "ts-node src/main.ts",
+    "test": "jest",
+    "export:sample": "ts-node scripts/export-sample.ts"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/test"
+    ]
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/platform-express": "^11.2.12",
+    "archiver": "^7.0.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.2.12",
+    "@types/adm-zip": "^0.5.8",
+    "@types/archiver": "^6.0.4",
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "@types/supertest": "^7.2.1",
+    "adm-zip": "^0.6.1",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9"
+  }
+}
